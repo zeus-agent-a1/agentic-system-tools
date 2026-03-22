@@ -1,0 +1,21 @@
+[Unit]
+Description=ASS Gateway WebSocket Server
+After=ass-memory.service
+Wants=ass-memory.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/home/user/agentic-system/assistant
+ExecStart=/home/user/.bun/bin/bun run src/index.ts gateway --port 18789 --claude-mem-url http://127.0.0.1:37777 --mc-url http://127.0.0.1:3100
+Restart=on-failure
+RestartSec=10
+Environment=PATH=/home/user/.bun/bin:/home/user/.nvm/versions/node/v22.22.1/bin:/usr/bin:/bin
+Environment=TMPDIR=/home/user/.claude/tmp
+Environment=HOME=/home/user
+Environment=MC_API_KEY=changeme
+
+[Install]
+WantedBy=multi-user.target

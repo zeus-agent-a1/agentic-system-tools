@@ -1,0 +1,23 @@
+[Unit]
+Description=ASS Orchestrator (Mission Control)
+After=ass-gateway.service
+Wants=ass-gateway.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/home/user/agentic-system/orchestrator
+ExecStart=/usr/bin/node .next/standalone/server.js
+Restart=on-failure
+RestartSec=10
+Environment=PATH=/home/user/.nvm/versions/node/v22.22.1/bin:/usr/bin:/bin
+Environment=PORT=3100
+Environment=API_KEY=changeme
+Environment=NEXT_PUBLIC_GATEWAY_HOST=127.0.0.1
+Environment=NEXT_PUBLIC_GATEWAY_PORT=18789
+Environment=HOME=/home/user
+
+[Install]
+WantedBy=multi-user.target

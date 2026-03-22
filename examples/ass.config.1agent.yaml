@@ -1,0 +1,43 @@
+# Agentic System Solution — Configuration Example (1 agent, minimal)
+# Lightweight setup with a single builder agent.
+
+version: 1
+language: en
+timezone: UTC
+
+claude:
+  model: claude-sonnet-4-6
+  subscription: pro
+
+agents:
+  - name: agent
+    role: builder
+    port: 4632
+    heartbeat_minutes: 30
+    security: unrestricted
+    telegram_bot_token: "REPLACE_WITH_BOT_TOKEN"
+
+gateway:
+  port: 18789
+
+orchestrator:
+  port: 3100
+  api_key: "REPLACE_WITH_RANDOM_KEY"
+
+memory:
+  port: 37777
+  model: claude-sonnet-4-5
+  max_concurrent_agents: 1
+  chroma_enabled: false
+
+telegram:
+  system_bot_token: "REPLACE_WITH_SYSTEM_BOT_TOKEN"
+  chat_id: "REPLACE_WITH_CHAT_ID"
+
+fallback:
+  enabled: true
+  model: gemini-3.1-pro-high
+  provider: antigravity
+
+vps:
+  enabled: false

@@ -1,0 +1,17 @@
+[Unit]
+Description=ASS Antigravity Claude Proxy (Gemini fallback)
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=user
+ExecStart=/home/user/.nvm/versions/node/v22.22.1/bin/antigravity-claude-proxy start --log
+Restart=on-failure
+RestartSec=30
+Environment=PATH=/home/user/.nvm/versions/node/v22.22.1/bin:/usr/bin:/bin
+Environment=HOME=/home/user
+Environment=PORT=8080
+
+[Install]
+WantedBy=multi-user.target

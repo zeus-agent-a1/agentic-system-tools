@@ -1,0 +1,18 @@
+[Unit]
+Description=ASS Memory Worker (claude-mem)
+Before=ass-gateway.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/home/user/agentic-system/memory
+ExecStart=/home/user/.bun/bin/bun run plugin/scripts/worker-service.cjs start
+Restart=on-failure
+RestartSec=10
+Environment=PATH=/home/user/.bun/bin:/home/user/.nvm/versions/node/v22.22.1/bin:/usr/bin:/bin
+Environment=HOME=/home/user
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,68 @@
+# Agentic System Solution — Configuration Example (3 agents + VPS)
+# Full Tier 3 deployment with VPS MCP Gateway.
+
+version: 1
+language: en
+timezone: Europe/Paris
+
+claude:
+  model: claude-opus-4-6
+  subscription: max
+
+agents:
+  - name: zeus
+    role: builder
+    port: 4632
+    heartbeat_minutes: 10
+    security: unrestricted
+    telegram_bot_token: "REPLACE_WITH_BOT_TOKEN"
+
+  - name: chronicle
+    role: documenter
+    port: 4633
+    heartbeat_minutes: 30
+    security: moderate
+    telegram_bot_token: "REPLACE_WITH_BOT_TOKEN"
+
+  - name: jade
+    role: monitor
+    port: 4634
+    heartbeat_minutes: 60
+    security: strict
+    telegram_bot_token: "REPLACE_WITH_BOT_TOKEN"
+
+gateway:
+  port: 18789
+
+orchestrator:
+  port: 3100
+  api_key: "REPLACE_WITH_RANDOM_KEY"
+
+memory:
+  port: 37777
+  model: claude-sonnet-4-5
+  max_concurrent_agents: 3
+  chroma_enabled: true
+
+telegram:
+  system_bot_token: "REPLACE_WITH_SYSTEM_BOT_TOKEN"
+  chat_id: "REPLACE_WITH_CHAT_ID"
+
+fallback:
+  enabled: true
+  model: gemini-3.1-pro-high
+  provider: antigravity
+
+vps:
+  enabled: true
+  ip: "51.83.197.66"
+  ssh_user: debian
+  wireguard_ip: "10.0.0.1"
+  minipc_wireguard_ip: "10.0.0.2"
+  mcp_gateway_port: 3000
+  mcp_gateway_actions:
+    - email_send: human_approve
+    - forum_post: human_approve
+    - account_create: human_approve
+    - web_search: auto_approve
+    - web_fetch: auto_approve

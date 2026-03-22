@@ -1,0 +1,20 @@
+[Unit]
+Description=ASS Agent Daemon (%i)
+After=ass-memory.service
+Wants=ass-memory.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/home/user/agentic-system/workspace/agents/%i
+ExecStart=/home/user/.bun/bin/bun run /home/user/agentic-system/assistant/src/index.ts start --web --web-port 0
+Restart=on-failure
+RestartSec=10
+Environment=PATH=/home/user/.bun/bin:/home/user/.nvm/versions/node/v22.22.1/bin:/usr/bin:/bin
+Environment=TMPDIR=/home/user/.claude/tmp
+Environment=HOME=/home/user
+
+[Install]
+WantedBy=multi-user.target
