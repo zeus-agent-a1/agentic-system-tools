@@ -1,5 +1,5 @@
 [Unit]
-Description=ASS Antigravity Claude Proxy (Gemini fallback)
+Description=A2S Antigravity Claude Proxy (Gemini fallback)
 StartLimitIntervalSec=300
 StartLimitBurst=5
 

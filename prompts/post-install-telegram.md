@@ -92,7 +92,7 @@ L'agent DO ecrira `~/.config/agentic/telegram.json` :
 ### Script de test
 
 ```bash
-bash ~/agentic-system/workspace/scripts/telegram-send.sh system "Hello from ASS!"
+bash ~/agentic-system/workspace/scripts/telegram-send.sh system "Hello from A2S!"
 ```
 
 Si tu recois le message sur Telegram, la configuration est correcte.

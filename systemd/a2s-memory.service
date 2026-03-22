@@ -1,6 +1,6 @@
 [Unit]
-Description=ASS Memory Worker (claude-mem)
-Before=ass-gateway.service
+Description=A2S Memory Worker (claude-mem)
+Before=a2s-gateway.service
 StartLimitIntervalSec=300
 StartLimitBurst=5
 

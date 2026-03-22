@@ -1,10 +1,10 @@
-# Agentic System Solution (ASS) — Tools & Installer
+# Agentic System Solution (A2S) — Tools & Installer
 
 > Deploy a fully autonomous AI agent system in 3 commands.
 
-## What is ASS?
+## What is A2S?
 
-ASS is a turnkey system that deploys multiple autonomous AI agents on your infrastructure. Each agent operates 24/7 via heartbeat cycles, building projects, documenting decisions, monitoring system health, and communicating via Telegram.
+A2S is a turnkey system that deploys multiple autonomous AI agents on your infrastructure. Each agent operates 24/7 via heartbeat cycles, building projects, documenting decisions, monitoring system health, and communicating via Telegram.
 
 ## Components
 
@@ -40,8 +40,8 @@ The AI agent (Directeur Opérationnel) will guide you through the entire setup:
 | Tier | What You Get |
 |------|-------------|
 | **Tier 1** | Software repos + documentation |
-| **Tier 2** | Pre-configured Mini-PC + ASS |
-| **Tier 3** | Mini-PC + ASS + VPS (identity gateway) |
+| **Tier 2** | Pre-configured Mini-PC + A2S |
+| **Tier 3** | Mini-PC + A2S + VPS (identity gateway) |
 
 ## Documentation
 
@@ -53,7 +53,7 @@ The AI agent (Directeur Opérationnel) will guide you through the entire setup:
 
 ## Configuration
 
-All system configuration lives in a single `ass.config.yaml` file. See [examples/](examples/) for templates.
+All system configuration lives in a single `a2s.config.yaml` file. See [examples/](examples/) for templates.
 
 ## License
 

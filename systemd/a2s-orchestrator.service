@@ -1,7 +1,7 @@
 [Unit]
-Description=ASS Orchestrator (Mission Control)
-After=ass-gateway.service
-Wants=ass-gateway.service
+Description=A2S Orchestrator (Mission Control)
+After=a2s-gateway.service
+Wants=a2s-gateway.service
 StartLimitIntervalSec=300
 StartLimitBurst=5
 
